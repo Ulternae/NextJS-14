@@ -30,8 +30,8 @@ const RootLayout = ({ children }: RootLayoutProps) => {
         <Header />
         <Script src="https://unpkg.com/react-scan/dist/auto.global.js" />
         {children}
-      </body>
       <Footer />
+      </body>
     </html>
   )
 }
