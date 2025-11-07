@@ -8,9 +8,10 @@ const nextConfig = {
     prependData: `@import "main.sass"`,
   },
   images: {
-    remotePattern: {
-      hostname: '**.cdn.shopify.com',
-    }
+    remotePatterns: [{
+      hostname: 'cdn.shopify.com',
+      protocol: 'https',
+    }]
   }
 }
 

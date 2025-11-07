@@ -5,11 +5,9 @@ import { MainProducts } from "app/components/home/MainProducts"
 const Home = () => {
 
   return (
-    <main className="min-h-screen">
-      <Hero />
-      <MainProducts />
-      <Description />
-    </main>
+
+    <MainProducts />
+
   )
 }
 

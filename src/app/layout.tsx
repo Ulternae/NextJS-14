@@ -2,15 +2,17 @@ import type { Metadata } from 'next'
 import { Playpen_Sans } from "next/font/google"
 import { Header } from 'app/components/shared/Header'
 import { Footer } from 'app/components/home/Footer'
+import { Description } from "app/components/home/Description"
+import { Hero } from "app/components/home/Hero"
 import Script from 'next/script'
 import "app/sass/global.sass"
 import './globals.css'
 
-const playpen = Playpen_Sans({ 
+const playpen = Playpen_Sans({
   weight: ['100', '400', '700', '800'],
-  subsets: ['latin' , 'symbols'],
+  subsets: ['latin', 'symbols'],
   variable: '--font-playpen',
- })
+})
 
 
 interface RootLayoutProps {
@@ -28,9 +30,11 @@ const RootLayout = ({ children }: RootLayoutProps) => {
     <html lang="en">
       <body className={playpen.className}>
         <Header />
+        <Hero />
         <Script src="https://unpkg.com/react-scan/dist/auto.global.js" />
         {children}
-      <Footer />
+        <Description />
+        <Footer />
       </body>
     </html>
   )
