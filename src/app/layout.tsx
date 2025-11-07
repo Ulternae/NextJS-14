@@ -1,16 +1,22 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Playpen_Sans } from "next/font/google"
 import { Header } from 'app/components/shared/Header'
 import { Footer } from 'app/components/home/Footer'
 import Script from 'next/script'
 import "app/sass/global.sass"
 import './globals.css'
 
+const playpen = Playpen_Sans({ 
+  weight: ['100', '400', '700', '800'],
+  subsets: ['latin' , 'symbols'],
+  variable: '--font-playpen',
+ })
+
+
 interface RootLayoutProps {
   children: React.ReactNode;
 }
 
-const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Future World',
@@ -20,7 +26,7 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: RootLayoutProps) => {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={playpen.className}>
         <Header />
         <Script src="https://unpkg.com/react-scan/dist/auto.global.js" />
         {children}
