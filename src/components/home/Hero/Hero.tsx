@@ -1,7 +1,6 @@
 import styles from "./Hero.module.css"
 
 const Hero = () => {
-  console.log(styles);
 
   return (
     <section className={styles.hero}>

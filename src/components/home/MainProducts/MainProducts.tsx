@@ -1,4 +1,27 @@
-const MainProducts = () => {
+import Image from "next/image";
+
+const getProducts = async () => {
+  try {
+    const res = await fetch(`${process.env.SHOPIFY_HOSTNAME}/admin/api/2025-10/products.json`, {
+      headers: new Headers(
+        {
+          'X-Shopify-Access-Token': process.env.SHOPIFY_API_KEY || "",
+        }
+      )
+    })
+
+    const data = await res.json();
+    return data.products;
+  } catch (error) {
+    console.log("Error fetching products:", error);
+    return []
+  }
+
+}
+
+const MainProducts = async () => {
+  const products = await getProducts();
+  console.log(products);
   const featuredProducts = [
     {
       id: 1,
@@ -41,11 +64,19 @@ const MainProducts = () => {
             Discover our carefully curated selection of top-quality products
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {products?.map((product) => {
+            return (
+              <div key={product.id} className="rounded-lg shadow px-4 py-8 flex flex-col gap-2">
+                <p className="text-xs text-end text-gray-800">{product.title}</p>
+                <Image src={product.images[0].src} width={300} height={300} alt={product.title} />
+              </div>
+            )
+          })}
           {featuredProducts.map((product) => (
-            <div 
-              key={product.id} 
+            <div
+              key={product.id}
               className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-4"
             >
               <div className="aspect-square bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
@@ -68,7 +99,7 @@ const MainProducts = () => {
             </div>
           ))}
         </div>
-        
+
         <div className="text-center mt-12">
           <button className="bg-gray-800 text-white font-semibold py-3 px-8 rounded-lg hover:bg-gray-700 transition-colors">
             View All Products
