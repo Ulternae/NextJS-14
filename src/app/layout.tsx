@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import { Header } from 'app/components/shared/Header'
 import { Footer } from 'app/components/home/Footer'
 import Script from 'next/script'
+import "app/sass/global.sass"
 import './globals.css'
 
 interface RootLayoutProps {
