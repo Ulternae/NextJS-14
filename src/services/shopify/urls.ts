@@ -3,6 +3,9 @@ import { env } from "app/app/config/env";
 const shopifyUrls = {
   products: {
     "all" : `${env.SHOPIFY_HOSTNAME}/admin/api/2025-10/products.json`
+  },
+  collections: {
+    "all": `${env.SHOPIFY_HOSTNAME}/admin/api/2025-10/smart_collections.json`
   }
 }
 

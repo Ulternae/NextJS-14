@@ -1,5 +1,6 @@
 import { ProductsWrapper } from "app/components/Store/ProductsWrapper";
-import { getProducts } from "app/services/shopify";
+import { getCollections } from "app/services/shopify/collections";
+import { getProducts } from "app/services/shopify/products";
 
 interface CategoriesPageProps {
   params: {
