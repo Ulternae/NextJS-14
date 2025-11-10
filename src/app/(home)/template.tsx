@@ -1,4 +1,4 @@
-
+"use client"
 import { Description } from "app/components/home/Description"
 import { Hero } from "app/components/home/Hero"
 
@@ -7,6 +7,7 @@ interface HomeLayoutProps {
 }
 
 const HomeLayout = ({ children }: HomeLayoutProps) => {
+  console.log('Home Layout');
   return (
     <div>
       <Hero />

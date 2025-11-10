@@ -16,6 +16,11 @@ const Header = () => {
               Store
             </Link>
           </li>
+          <li className={styles.header__item}>
+            <Link href="/test" className={styles.header__link}>
+              Test
+            </Link>
+          </li>
         </ul>
       </nav>
     </div>

@@ -3,7 +3,10 @@ import { MainProducts } from "app/components/home/MainProducts"
 const Home = () => {
 
   return (
-    <MainProducts />
+    <main>
+      <h1>Products</h1>
+    </main>
+    // <MainProducts />
   )
 }
 
