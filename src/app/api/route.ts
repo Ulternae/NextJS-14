@@ -1,0 +1,9 @@
+import { getProducts } from "app/services/shopify";
+
+const GET = async () => {
+  const products = await getProducts();
+
+  return Response.json({ products });
+}
+
+export { GET };

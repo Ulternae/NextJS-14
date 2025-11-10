@@ -4,7 +4,9 @@ import Image from "next/image";
 
 
 const MainProducts = async () => {
-  const products = await getProducts();
+  const response = await fetch("http://localhost:3000/api");
+
+  const { products } = await response.json();
 
   return (
     <section className="py-16 px-4 bg-gray-50">
@@ -29,7 +31,7 @@ const MainProducts = async () => {
               </div>
             )
           })}
-         
+
         </div>
 
         <div className="text-center mt-12">
