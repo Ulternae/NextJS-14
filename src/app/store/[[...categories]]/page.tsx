@@ -1,3 +1,6 @@
+import { ProductsWrapper } from "app/components/Store/ProductsWrapper";
+import { getProducts } from "app/services/shopify";
+
 interface CategoriesPageProps {
   params: {
     categories: string[] | undefined;
@@ -7,13 +10,12 @@ interface CategoriesPageProps {
   };
 }
 
-const CategoriesPage = ({ params, searchParams }: CategoriesPageProps) => {
+const CategoriesPage = async ({ params, searchParams }: CategoriesPageProps) => {
   const { categories } = params;
+  const products = await getProducts()
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <h1 className="text-4xl font-bold">Welcome to the Categories Page {categories} </h1>
-    </main>
+    <ProductsWrapper products={products} />
   )
 
 }

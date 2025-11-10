@@ -3,4 +3,16 @@ interface ErrorPageProps {
   reset: () => void;
 }
 
-export type { ErrorPageProps };
+type ProductType = {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  image: string;
+  quantity: number;
+  handle: string;
+  tags: string;
+};
+
+
+export type { ErrorPageProps, ProductType };
