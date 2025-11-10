@@ -6,6 +6,9 @@ interface HomeLayoutProps {
   children: React.ReactNode;
 }
 
+// Un layout se mantiene no se renderiza de nuevo osea 1 solo console.log
+// Un template se renderiza cada vez que se navega a una ruta hija
+
 const HomeLayout = ({ children }: HomeLayoutProps) => {
   console.log('Home Layout');
   return (
