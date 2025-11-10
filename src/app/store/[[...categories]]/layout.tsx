@@ -8,14 +8,12 @@ interface CategoryLayoutProps {
 const CategoryLayout = async ({ children }: CategoryLayoutProps) => {
   const collections = await getCollections()
 
-  console.log("Collections data:", { collections, length: collections?.length });
-
   return (
     <div>
       <nav className="w-full h-16 bg-blue-800 text-white flex items-center justify-center">
         {collections?.map((c: any) => (
           <Link key={c.id} href={"/store/" + c.handle}>
-            { c.title}
+            {c.title}
           </Link>
         ))}
       </nav>
