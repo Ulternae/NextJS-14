@@ -21,7 +21,6 @@ const getProducts = async () => {
 
 const MainProducts = async () => {
   const products = await getProducts();
-  console.log(products);
 
   return (
     <section className="py-16 px-4 bg-gray-50">
