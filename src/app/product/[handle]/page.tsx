@@ -8,6 +8,20 @@ interface IProductPage {
   };
 }
 
+export async function generateMetadata({ searchParams }: IProductPage) {
+  const id = searchParams?.id;
+  const products = await getProducts(id)
+  const product = products[0];
+  return {
+    title: product?.title || "Product not found",
+    description: product?.description || "No description available",
+    keywords: product?.tags || [],
+    openGraph: {
+      images: [product.image]
+    }
+  };
+}
+
 const ProductPage = async ({ searchParams }: IProductPage) => {
   
   const id = searchParams?.id;
