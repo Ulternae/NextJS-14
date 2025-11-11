@@ -1,5 +1,6 @@
 import { ProductView } from "app/components/product/ProductView";
 import { getProducts } from "app/services/shopify/products";
+import { redirect } from "next/navigation";
 
 interface IProductPage {
   searchParams?: {
@@ -14,6 +15,10 @@ const ProductPage = async ({ searchParams }: IProductPage) => {
   const product = products[0];
   // userParams , useSearchpARAMS, FORMAS DE obtener datos de la url
   console.log("Search params:", searchParams, product);  
+
+  if (!id || !product) {
+    redirect("/store");
+  }
 
   return <ProductView product={product} />
 }
