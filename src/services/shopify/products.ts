@@ -1,9 +1,13 @@
 import { env } from "app/app/config/env";
 import { shopifyUrls } from "./urls";
 
-const getProducts = async () => {
+const getProducts = async (id?: string): Promise<ProductType[]> => {
+  
+  
   try {
-    const res = await fetch(shopifyUrls.products.all, {
+    const apiUrl = shopifyUrls.products.all.concat(id ? `?ids=${id}` : '');
+    
+    const res = await fetch(apiUrl, {
       headers: new Headers(
         {
           'X-Shopify-Access-Token': env.SHOPIFY_TOKEN,
@@ -11,8 +15,20 @@ const getProducts = async () => {
       )
     })
 
-    const data = await res.json();
-    return data.products;
+    const { products } = await res.json();
+    const transformedProducts: ProductType[] = products.map((product: any) => ({
+      id: product.id,
+      gql_id: product.variants[0].admin_graphql_api_id,
+      title: product.title,
+      description: product.body_html,
+      price: product.variants[0].price,
+      image: product.images[0].src,
+      quantity: product.variants[0].inventory_quantity,
+      handle: product.handle,
+      tags: product.tags,
+    }));
+
+    return transformedProducts;
   } catch (error) {
     console.log("Error fetching products:", error);
     return []

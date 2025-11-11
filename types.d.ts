@@ -13,6 +13,3 @@ type ProductType = {
   handle: string;
   tags: string;
 };
-
-
-export type { ErrorPageProps, ProductType };
