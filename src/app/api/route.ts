@@ -1,4 +1,4 @@
-import { getProducts } from "app/services/shopify";
+import { getProducts } from "app/services/shopify/products";
 
 const GET = async () => {
   const products = await getProducts();

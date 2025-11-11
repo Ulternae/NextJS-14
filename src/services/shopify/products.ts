@@ -2,11 +2,11 @@ import { env } from "app/app/config/env";
 import { shopifyUrls } from "./urls";
 
 const getProducts = async (id?: string): Promise<ProductType[]> => {
-  
-  
+
+
   try {
     const apiUrl = shopifyUrls.products.all.concat(id ? `?ids=${id}` : '');
-    
+
     const res = await fetch(apiUrl, {
       headers: new Headers(
         {
@@ -36,4 +36,18 @@ const getProducts = async (id?: string): Promise<ProductType[]> => {
 
 }
 
-export { getProducts };
+const getMainProducts = async () => {
+  const response = await fetch(shopifyUrls.products.mainProducts, {
+    headers: new Headers({
+      'X-Shopify-Access-Token': env.SHOPIFY_TOKEN
+    }),
+    // cache: 'no-cache',
+    next: { revalidate: 10 } // recargar la cache cada 10 segundos
+  })
+
+  const { products } = await response.json()
+  console.log(products);
+  return products
+}
+
+export { getProducts, getMainProducts };

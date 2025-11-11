@@ -1,4 +1,4 @@
-import { getProducts } from "app/services/shopify";
+import { getMainProducts } from "app/services/shopify/products";
 import Image from "next/image";
 
 
@@ -6,8 +6,8 @@ import Image from "next/image";
 const MainProducts = async () => {
   const response = await fetch("http://localhost:3000/api");
 
-  const { products } = await response.json();
-
+  const products  = await getMainProducts()
+  // console.log(products);
   return (
     <section className="py-16 px-4 bg-gray-50">
       <div className="max-w-6xl mx-auto">
