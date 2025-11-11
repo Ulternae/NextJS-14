@@ -41,8 +41,12 @@ const getMainProducts = async () => {
     headers: new Headers({
       'X-Shopify-Access-Token': env.SHOPIFY_TOKEN
     }),
+    cache: "force-cache",
     // cache: 'no-cache',
-    next: { revalidate: 10 } // recargar la cache cada 10 segundos
+    //next: { revalidate: 10 } // recargar la cache cada 10 segundos
+    next: {
+      tags: ['main-products'] // invalidar la cache con tags
+    }
   })
 
   const { products } = await response.json()
