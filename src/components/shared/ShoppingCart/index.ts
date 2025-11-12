@@ -1,2 +1,1 @@
-import ShoppingCart  from "./ShoppingCart";
-export default ShoppingCart;
+export { ShoppingCart } from "./ShoppingCart";

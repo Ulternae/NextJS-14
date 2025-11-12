@@ -2,8 +2,11 @@
 
 import { useShoppingCart } from "app/hooks/useShoppingCart";
 import { useState } from "react";
-import { FaShoppingCart } from "react-icons/fa";
 import { ShoppingCartItem } from "./ShoppingCartItem";
+import dynamic from "next/dynamic";
+import { FaShoppingCart } from "react-icons/fa";
+
+const NoSSRShoppingCount = dynamic(() => import("./ShoppingCount"), { ssr: false });
 
 const ShoppingCart = () => {
   const { cart, removeFromCart } = useShoppingCart()
@@ -27,11 +30,7 @@ const ShoppingCart = () => {
         className="relative flex items-center justify-center p-2 rounded-md hover:bg-gray-50 transition-colors cursor-pointer"
         onClick={toggleDropdown}
       >
-        {countItem > 0 && (
-          <span className="absolute -top-1 -right-1 bg-black text-white text-xs font-medium rounded-full h-4 w-4 flex items-center justify-center">
-            {countItem}
-          </span>
-        )}
+        <NoSSRShoppingCount />
         <FaShoppingCart className="text-gray-600 text-lg" />
       </div>
 
@@ -73,4 +72,4 @@ const ShoppingCart = () => {
   )
 }
 
-export default ShoppingCart
+export { ShoppingCart };
