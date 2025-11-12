@@ -1,9 +1,11 @@
-const Loader = () => {
+import styles from './Loader.module.sass';
+
+export const Loader = () => {
   return (
-    <div>
-      Loading  dddd...
+    <div className={styles.LoaderWrapper}>
+      <div className={styles.Loader}>
+        <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      </div>
     </div>
   )
-}
-
-export { Loader };
+};
