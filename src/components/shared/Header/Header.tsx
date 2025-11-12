@@ -1,11 +1,13 @@
 import Link from "next/link";
 import styles from './Header.module.sass';
 import { cookies } from "next/headers";
+import { validateAccessToken } from "app/utils/auth/validateAccessToken";
 
-const Header = () => {
-  const cookiesStore = cookies();
-  const token = cookiesStore.get("accessToken")?.value
-  
+const Header = async () => {
+  const customer = await validateAccessToken()
+
+  console.log({ customer });
+
   return (
     <div className={styles.header}>
       <nav className={styles.header__nav}>
@@ -26,10 +28,10 @@ const Header = () => {
             </Link>
           </li>
         </ul>
-        {token && (
-          <p>Welcome</p>
+        {customer?.firstName && (
+          <p>Welcome {customer?.firstName }</p>
         )}
-        {!token && (
+        {!customer && (
           <Link href="/login" className={styles.header__link}>
             Login
           </Link>
