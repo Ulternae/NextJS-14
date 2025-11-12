@@ -17,12 +17,15 @@ export const ProductViewItemsOrder = ({ product }: ProductViewItemsOrderProps) =
 
   const handleAddToCart = (event: SyntheticEvent) => {
     event.preventDefault();
-    
+    const id = crypto.randomUUID();
+
     addToCart({
       id: product.id,
       title: product.title,
       price: product.price,
       quantity: counter,
+      image: product.image,
+      merchandiseId: id,
     })
   }
 

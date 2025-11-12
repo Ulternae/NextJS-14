@@ -1,6 +1,9 @@
 import Link from "next/link";
+import  ShoppingCart  from "../ShoppingCart";
 import { validateAccessToken } from "app/utils/auth/validateAccessToken";
-import { ShoppingCart } from "../ShoppingCart";
+import dynamic from "next/dynamic";
+
+const NoSSRShoppingCart = dynamic(() => import("../ShoppingCart"), { ssr: false });
 
 const Header = async () => {
   const customer = await validateAccessToken()
@@ -37,7 +40,7 @@ const Header = async () => {
                 Login
               </Link>
             )}
-            <ShoppingCart  />
+            <NoSSRShoppingCart  />
           </div>
         </div>
       </nav>
