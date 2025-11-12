@@ -1,4 +1,3 @@
-import { ProductType } from "../../../../types"
 import { ProductCard } from "../ProductCard"
 import styles from './ProductsWrapper.module.sass'
 

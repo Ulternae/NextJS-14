@@ -21,7 +21,7 @@ const MainProducts = async () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {products?.map((product) => {
+          {products?.map((product: any) => {
             return (
               <div key={product.id} className="rounded-lg shadow px-4 py-8 flex flex-col gap-2 relative">
 

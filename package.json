@@ -6,11 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "analyze": "cross-env ANALYZE=true next build"
   },
   "dependencies": {
     "@ai-sdk/openai": "^2.0.65",
     "@ai-sdk/react": "^2.0.92",
+    "@next/bundle-analyzer": "^16.0.2",
     "ai": "^5.0.92",
     "classnames": "^2.5.1",
     "graphql-request": "^7.3.3",
@@ -28,6 +30,7 @@
     "@types/react-dom": "^18",
     "@types/sanitize-html": "^2.16.0",
     "autoprefixer": "^10.0.1",
+    "cross-env": "^10.1.0",
     "eslint": "^8",
     "eslint-config-next": "14.0.1",
     "postcss": "^8",
