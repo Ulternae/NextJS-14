@@ -5,6 +5,8 @@ interface CategoryLayoutProps {
   children: React.ReactNode;
 }
 
+export const runtime = 'edge'; // IMPORTANT: Sirve en produccion, usa una version de V8
+
 const CategoryLayout = async ({ children }: CategoryLayoutProps) => {
   const collections = await getCollections()
 
