@@ -5,12 +5,14 @@ import { useState } from "react";
 import { ShoppingCartItem } from "./ShoppingCartItem";
 import dynamic from "next/dynamic";
 import { FaShoppingCart } from "react-icons/fa";
+import { handleCreateCart } from "app/actions";
 
 const NoSSRShoppingCount = dynamic(() => import("./ShoppingCount"), { ssr: false });
 
 const ShoppingCart = () => {
-  const { cart, removeFromCart } = useShoppingCart()
+  const { cart, removeFromCart, clearCart } = useShoppingCart()
   const [isOpen, setIsOpen] = useState(false)
+  const [isBuying, setIsBuying] = useState(false)
   const countItem = cart.length
 
   const toggleDropdown = () => {
@@ -19,9 +21,17 @@ const ShoppingCart = () => {
 
   const total = cart.reduce((total, item) => total + item.price * item.quantity, 0)
 
-  const handlePurchase = () => {
-    // Logic for purchase
-    console.log("Proceeding to purchase...", cart)
+  const handlePurchase = async () => {
+    try {
+      setIsBuying(true)
+      clearCart()
+      const checkoutUrl = await handleCreateCart(cart)
+      window.location.href = checkoutUrl || "/store"
+    } catch (error) {
+      console.error("Error during purchase:", error)
+    } finally{
+      setIsBuying(false)
+    }
   }
 
   return (
@@ -58,6 +68,7 @@ const ShoppingCart = () => {
                   </div>
                   <button
                     onClick={handlePurchase}
+                    disabled={isBuying}
                     className="w-full bg-black text-white text-sm py-2 rounded-md hover:bg-gray-800 transition-colors"
                   >
                     Comprar

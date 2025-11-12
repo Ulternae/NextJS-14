@@ -20,12 +20,12 @@ export const ProductViewItemsOrder = ({ product }: ProductViewItemsOrderProps) =
     const id = crypto.randomUUID();
 
     addToCart({
-      id: product.id,
+      id: id,
       title: product.title,
       price: product.price,
       quantity: counter,
       image: product.image,
-      merchandiseId: id,
+      merchandiseId: product.gql_id
     })
   }
 
@@ -60,7 +60,7 @@ export const ProductViewItemsOrder = ({ product }: ProductViewItemsOrderProps) =
         <button
           className={styles.ProductViewItemsOrder__submit}
           type="submit"
-          
+
         >
           <FaCartShopping />
           <span>Add to cart</span>

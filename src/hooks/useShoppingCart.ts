@@ -4,6 +4,7 @@ type Store = {
   cart: CartItem[];
   addToCart: (item: CartItem) => void;
   removeFromCart: (id: string) => void;
+  clearCart: () => void;
 }
 
 const getCartFromStorage = (): CartItem[] => {
@@ -30,10 +31,15 @@ const useShoppingCart = create<Store>((set) => ({
   }),
 
   removeFromCart: (id: string) => set((state) => {
-    const newCart = state.cart.filter(item => item.merchandiseId !== id);
+    const newCart = state.cart.filter(item => item.id !== id);
     saveCartToStorage(newCart);
     return { cart: newCart };
   }),
+
+  clearCart: () => set(() => {
+    saveCartToStorage([]);
+    return { cart: [] };
+  })
 }))
 
 export { useShoppingCart };

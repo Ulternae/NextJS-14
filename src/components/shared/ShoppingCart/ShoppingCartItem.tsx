@@ -34,7 +34,7 @@ const ShoppingCartItem = ({ item, onRemove }: ShoppingCartItemProps) => {
       </p>
       <button 
         className="opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        onClick={() => onRemove(item.merchandiseId)}
+        onClick={() => onRemove(item.id)}
       >
         <TbTrash className="text-red-500" />
       </button>
