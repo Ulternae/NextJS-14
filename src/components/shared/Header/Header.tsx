@@ -1,7 +1,11 @@
 import Link from "next/link";
 import styles from './Header.module.sass';
+import { cookies } from "next/headers";
 
 const Header = () => {
+  const cookiesStore = cookies();
+  const token = cookiesStore.get("accessToken")?.value
+  
   return (
     <div className={styles.header}>
       <nav className={styles.header__nav}>
@@ -22,6 +26,14 @@ const Header = () => {
             </Link>
           </li>
         </ul>
+        {token && (
+          <p>Welcome</p>
+        )}
+        {!token && (
+          <Link href="/login" className={styles.header__link}>
+            Login
+          </Link>
+        )}
       </nav>
     </div>
   )
